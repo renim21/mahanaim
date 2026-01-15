@@ -14,9 +14,9 @@ class BookingController extends Controller
     public function listSesi()
     {
         $sesi = SesiIbadah::with('jadwal')
-            ->join('jadwal_ibadah','sesi_ibadah.jadwal_ibadah_id','=','jadwal_ibadah.id')
+            ->join('jadwal_ibadah','sesi_ibadahs.jadwal_ibadah_id','=','jadwal_ibadah.id')
             ->orderBy('jadwal_ibadah.tanggal')
-            ->select('sesi_ibadah.*')
+            ->select('sesi_ibadahs.*')
             ->get();
 
         return view('jemaat.booking_list', compact('sesi'));
